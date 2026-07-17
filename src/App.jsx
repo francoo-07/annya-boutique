@@ -1,6 +1,7 @@
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
-import Catalog from "./components/Catalog";
+//import Catalog from "./components/Catalog";
+import Auth from "./components/Auth";
 import Footer from "./components/Footer";
 function App() {
   return (
@@ -10,7 +11,7 @@ function App() {
       <main>
         {/* 2. componente hero  */}
         <Hero />
-        <Catalog />
+        <Auth />
         <Footer />
       </main>
     </div>
