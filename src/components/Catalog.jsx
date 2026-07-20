@@ -26,7 +26,7 @@ export default function Catalog() {
   ];
   return (
     //Estructura y estilos del catgalogo
-    <section clasName="py-20 px-8 bg-annya-crema ">
+    <section className="py-20 px-8 bg-annya-crema ">
       <h2 className="text-3xl font-serif text-center text-gray-800 mb-12">
         Nuestra coleccíón
       </h2>
@@ -47,8 +47,13 @@ export default function Catalog() {
 
             {/*Información del producto */}
             <div className="p-6 text-center">
-              <h3 className="font-sans font-medium text-lg text-gray-800">{product.name} </h3>
-              <p className="text-annya-rosa font-bold mt-2"> {product.price} </p>
+              <h3 className="font-sans font-medium text-lg text-gray-800">
+                {product.name}{" "}
+              </h3>
+              <p className="text-annya-rosa font-bold mt-2">
+                {" "}
+                {product.price}{" "}
+              </p>
 
               {/* Botón secundario: En lugar de fondo sólido, usamos un borde (border-2) */}
               <button className="mt-4 w-full border-annya-azul text-annya-azul px-4 py-2 rounded-full hover:bg-annya-azul hover:text-white transition-clors duration-300 cursor-pointer">
