@@ -7,11 +7,45 @@ export default function Auth() {
   //setLogin: Es la funcion que usaremos para cambiar esa variable
   const [isLogin, setLogin] = useState(true);
 
-  //funcion para manejar el envio del formulario
-  const handLeSubmit = (e) => {
+  //NUEVos estados para guardar lo que el usuario escriba
+  const [nombre, setNombre] = useState("");
+  const [correo, setCorreo] = useState("");
+  const [password, setPassword] = useState("");
+
+  //funcion para manejar el envio del formulario // Agregamos la palabra "async" porque la petición a internet toma tiempo
+  const handLeSubmit = async (e) => {
     e.preventDefault(); // Evita que la pagina se recargue al enviar el formulario
     console.log("Simulando envio al blackend ...");
     console.log("Modo actual:", isLogin ? "Inicio de sesion" : "registro");
+    //Si estamos en modo registro (!isLogin)
+    if (!isLogin) {
+      try {
+        console.log("Enviando a python");
+
+        //El (fetch) es el que hhace la coneccion enviando una peticion POST a mi API
+        const response = await fetch("http://127.0.0.1:8000/registro", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json", //Aqui le deijo que enviamos un JSON
+          },
+          //Aqui convertimos nuestras variables al formato que pythone espera
+          body: JSON.stringify({
+            nombre: nombre,
+            correo: correo,
+            password: password,
+          }),
+        });
+        //leemos la respuesta de python
+        const data = await response.json();
+        alert(data.mensaje);
+        console.log("Exito", data);
+      } catch (error) {
+        console.error("Error al conectar", error);
+        alert("El servidor de python esta apagado o tengo error en el CORS");
+      }
+    } else {
+      console.log("El modo de iniciar sesion se conectara desoues");
+    }
   };
   return (
     <section className="py-20 flex justify-center items-center bg-gray-50">
@@ -32,6 +66,8 @@ export default function Auth() {
               </label>
               <input
                 type="text"
+                value={nombre}
+                onChange={(e) => setNombre(e.target.value)}
                 placeholder="Ej. Pepe"
                 className="w-full p-3 border border-gray-300 rounded-md focus:border-annya-rosa focus:ring-anny-rosa focus:outline-none transition-all"
               />
@@ -45,6 +81,8 @@ export default function Auth() {
             </label>
             <input
               type="email"
+              value={correo}
+              onChange={(e) => setCorreo(e.target.value)}
               placeholder="tu@correo.com"
               className="w-full p-3 border border-gray-300 rounded-md focus:border-annya-rosa focus:ring-anny-rosa focus:outline-none transition-all"
             />
@@ -56,6 +94,8 @@ export default function Auth() {
             </label>
             <input
               type="password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
               placeholder="*******"
               className="w-full p-3 border border-gray-300 rounded-md focus:border-annya-rosa focus:ring-anny-rosa focus:outline-none transition-all"
             />
