@@ -12,16 +12,21 @@ export default function Auth() {
   const [correo, setCorreo] = useState("");
   const [password, setPassword] = useState("");
 
+  // Nuevo estado para el mensaje que envia la bd
+  const [mensajeUI, setMensajeUI] = useState("");
+
   //funcion para manejar el envio del formulario // Agregamos la palabra "async" porque la petición a internet toma tiempo
   const handLeSubmit = async (e) => {
     e.preventDefault(); // Evita que la pagina se recargue al enviar el formulario
+    setMensajeUI(null); //Limpiamos cualquier mensaje previo
+
     console.log("Simulando envio al blackend ...");
     console.log("Modo actual:", isLogin ? "Inicio de sesion" : "registro");
+
     //Si estamos en modo registro (!isLogin)
     if (!isLogin) {
       try {
         console.log("Enviando a python");
-
         //El (fetch) es el que hhace la coneccion enviando una peticion POST a mi API
         const response = await fetch("http://127.0.0.1:8000/registro", {
           method: "POST",
@@ -37,8 +42,14 @@ export default function Auth() {
         });
         //leemos la respuesta de python
         const data = await response.json();
-        alert(data.mensaje);
-        console.log("Exito", data);
+
+        //Aqui usamos el if para ver si el mensaje fue de exito
+        if (response.ok) {
+          setMensajeUI({ texto: data.mensaje, tipo: "exito" });
+        } else {
+          //Si el emsaje no fue de exito
+          setMensajeUI({ texto: data.detail, tipo: "error" });
+        }
       } catch (error) {
         console.error("Error al conectar", error);
         alert("El servidor de python esta apagado o tengo error en el CORS");
@@ -100,6 +111,14 @@ export default function Auth() {
               className="w-full p-3 border border-gray-300 rounded-md focus:border-annya-rosa focus:ring-anny-rosa focus:outline-none transition-all"
             />
           </div>
+          {/* MOstramos el mensaje de error o exito */}
+          {mensajeUI && (
+            <div
+              className={`p-3 rounded-md text-sm text-center ${mensajeUI.tipo === "exito" ? " bg-green-100 text-green-700 border border-green-200" : "bg-red-100 text-red-700 border border-red-200"}`}
+            >
+              {mensajeUI.texto}`
+            </div>
+          )}
 
           <button
             type="submit"
